@@ -6,11 +6,63 @@ Projet fil rouge du module Deep Learning (Ynov, M2 Data). L'objectif est de pré
 
 ## Lancer le projet en 3 commandes
 
-```bash
-python -m venv .venv && source .venv/bin/activate   # sous Windows : .venv\Scripts\activate
+Prérequis : Python **3.11 ou 3.12** (imposé par `pyproject.toml`).
+
+**Windows (PowerShell)**
+```powershell
+py -3.12 -m venv .deep_learning; .deep_learning\Scripts\activate
 pip install -e .
 jupyter lab notebooks/
 ```
+
+**Linux / macOS**
+```bash
+python3.12 -m venv .deep_learning && source .deep_learning/bin/activate
+pip install -e .
+jupyter lab notebooks/
+```
+
+> Si PowerShell refuse d'activer l'environnement (« l'exécution de scripts est désactivée »), lancez une fois `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+## Installation détaillée
+
+### 1. Cloner le dépôt
+```bash
+git clone https://github.com/Murcielago08/Projet_Deep_Learning.git
+cd Projet_Deep_Learning
+```
+
+### 2. Créer et activer l'environnement virtuel
+```powershell
+py -3.12 -m venv .deep_learning      # Windows
+.deep_learning\Scripts\activate      # Windows
+```
+```bash
+python3.12 -m venv .deep_learning      # Linux / macOS
+source .deep_learning/bin/activate     # Linux / macOS
+```
+Le dossier `.deep_learning/` est ignoré par Git.
+
+### 3. Installer les dépendances
+```bash
+python -m pip install --upgrade pip
+pip install -e .
+pip install huggingface_hub
+```
+
+### 4. Se connecter à Hugging Face (seulement pour publier depuis sa machine)
+```bash
+hf auth login      # coller un jeton « Write », répondre n à « Add token as git credential? »
+hf auth whoami     # vérifie la connexion
+```
+- Le jeton est stocké hors du dépôt, dans `~/.cache/huggingface/`. **Il ne doit jamais être commité** : `.env` et `*.token` sont dans le `.gitignore`.
+- En CI, le workflow utilise le secret GitHub `HF_TOKEN` (**Settings → Secrets and variables → Actions**).
+
+### 5. Lancer les notebooks
+```bash
+jupyter lab notebooks/
+```
+Les notebooks lisent les données dans `data/conso_france_horaire.csv` et s'exécutent de haut en bas.
 
 ## Résultats (protocole commun : 12 plis walk-forward sur 2024, horizon 24 h)
 

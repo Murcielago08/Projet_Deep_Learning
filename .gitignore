@@ -2,6 +2,7 @@
 projet.md
 
 # Secrets : le jeton Hugging Face ne doit JAMAIS être commité
+.deep_learning
 .env
 .env.*
 *.token
