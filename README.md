@@ -4,6 +4,19 @@ Projet fil rouge du module Deep Learning (Ynov, M2 Data). L'objectif est de pré
 
 > Les sections ci-dessous seront complétées au fil des jalons.
 
+## Sommaire
+
+- [Lancer le projet en 3 commandes](#lancer-le-projet-en-3-commandes)
+- [Installation détaillée](#installation-détaillée)
+  1. [Cloner le dépôt](#1-cloner-le-dépôt)
+  2. [Créer et activer l'environnement virtuel](#2-créer-et-activer-lenvironnement-virtuel)
+  3. [Installer les dépendances](#3-installer-les-dépendances)
+  4. [Se connecter à Hugging Face](#4-se-connecter-à-hugging-face-seulement-pour-publier-depuis-sa-machine)
+  5. [Lancer les notebooks](#5-lancer-les-notebooks)
+- [Résultats](#résultats-protocole-commun--12-plis-walk-forward-sur-2024-horizon-24-h)
+- [Service en ligne](#service-en-ligne)
+- [Structure du dépôt](#structure-du-dépôt)
+
 ## Lancer le projet en 3 commandes
 
 Prérequis : Python **3.11 ou 3.12** (imposé par `pyproject.toml`).
